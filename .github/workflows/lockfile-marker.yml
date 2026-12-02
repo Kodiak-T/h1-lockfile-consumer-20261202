@@ -1,0 +1,12 @@
+name: H1 lockfile marker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run action marker
+        uses: Kodiak-T/h1-lockfile-source-20261202@v1

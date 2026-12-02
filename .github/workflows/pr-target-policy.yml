@@ -1,0 +1,13 @@
+name: H1 PR target policy check
+on:
+  pull_request_target:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  marker:
+    if: github.event.pull_request.head.repo.owner.login == 'Kodiak-T'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: printf '%s\n' 'PR_TARGET_POLICY_MARKER'
